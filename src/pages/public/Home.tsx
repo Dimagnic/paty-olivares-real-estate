@@ -10,7 +10,6 @@ import { PropertyCard, PropertyCardSkeleton } from '@/components/property/Proper
 import { SearchBar } from '@/components/property/SearchBar';
 import { SectionTitle } from '@/components/layout/PageHeader';
 import { LeadForm } from '@/components/forms/LeadForm';
-import { LogoSymbol } from '@/components/brand/Logo';
 import { ConfigNotice } from '@/components/ui/ConfigNotice';
 import { Seo } from '@/components/ui/Seo';
 import { buttonClass } from '@/components/ui/Form';
@@ -31,6 +30,14 @@ const AGENT_MASK: React.CSSProperties = {
   WebkitMaskImage: 'linear-gradient(to top, transparent 0%, #000 22%), linear-gradient(to right, transparent 0%, #000 22%)',
   WebkitMaskComposite: 'source-in',
   maskImage: 'linear-gradient(to top, transparent 0%, #000 22%), linear-gradient(to right, transparent 0%, #000 22%)',
+  maskComposite: 'intersect',
+};
+
+// Desvanece los bordes de la foto de la casa para integrarla al cielo del hero.
+const HOUSE_MASK: React.CSSProperties = {
+  WebkitMaskImage: 'linear-gradient(to right, transparent 0%, #000 22%, #000 78%, transparent 100%), linear-gradient(to top, transparent 0%, #000 25%)',
+  WebkitMaskComposite: 'source-in',
+  maskImage: 'linear-gradient(to right, transparent 0%, #000 22%, #000 78%, transparent 100%), linear-gradient(to top, transparent 0%, #000 25%)',
   maskComposite: 'intersect',
 };
 
@@ -74,7 +81,10 @@ export default function Home() {
 
   const heroTitle = settings?.hero_title || 'Tu nueva propiedad, nuestro mayor compromiso';
   const [first, ...rest] = heroTitle.split(',');
-  const heroImage = settings?.hero_image_url || '/demo/hero-residencia.svg';
+  // Imágenes por defecto (tomadas del diseño aprobado); se reemplazan desde Panel → Marca.
+  const heroImage = settings?.hero_image_url || '/demo/hero-casa.webp';
+  const agentPhoto = settings?.agent_photo_url || '/brand/paty-olivares.webp';
+  const agentName = settings?.agent_name || 'Patricia Olivares';
 
   return (
     <>
@@ -95,18 +105,20 @@ export default function Home() {
       />
 
       {/* HERO */}
-      <section className="relative isolate overflow-hidden bg-navy-950 text-ivory">
+      <section className="relative isolate overflow-hidden bg-[radial-gradient(ellipse_at_60%_0%,#1b3a6b_0%,#0b1d3a_45%,#050d1a_100%)] text-ivory">
+        {/* Móvil: la casa de fondo completo con velo */}
+        <img src={heroImage} alt="" aria-hidden="true" className="absolute inset-0 -z-20 h-full w-full object-cover object-center lg:hidden" fetchPriority="high" />
+        <div className="absolute inset-0 -z-10 bg-navy-950/75 lg:hidden" />
+        {/* Escritorio: la casa completa al centro, fundida con el cielo nocturno */}
         <img
           src={heroImage}
           alt=""
           aria-hidden="true"
-          className={`absolute inset-0 -z-20 h-full w-full animate-slowZoom object-cover ${settings?.hero_image_url ? 'object-center' : 'object-[80%_70%] opacity-50'}`}
+          className="absolute left-[34%] top-0 -z-20 hidden h-full w-auto max-w-none animate-slowZoom object-cover lg:block"
+          style={HOUSE_MASK}
           fetchPriority="high"
         />
-        {/* Velo azul: sólido a la izquierda para el texto, transparente al centro para lucir la casa */}
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy-950 via-navy-950/75 to-navy-950/0 lg:via-navy-950/55" />
-        <div className="absolute inset-x-0 top-0 -z-10 h-24 bg-gradient-to-b from-navy-950/70 to-transparent" />
-        <div className="absolute inset-x-0 bottom-0 -z-10 h-56 bg-gradient-to-t from-navy-950 via-navy-950/60 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 -z-10 h-48 bg-gradient-to-t from-navy-950 via-navy-950/60 to-transparent" />
 
         <div className="relative mx-auto max-w-7xl px-6 pb-36 pt-12 md:pt-16 lg:min-h-[640px] lg:pb-44">
           <div className="relative z-10 animate-fadeUp lg:max-w-[52%]">
@@ -126,28 +138,20 @@ export default function Home() {
             </div>
 
             {/* Móvil: retrato circular + firma */}
-            {settings?.agent_photo_url && (
-              <div className="mt-8 flex items-center gap-4 lg:hidden">
-                <img src={settings.agent_photo_url} alt={settings.agent_name} className="h-20 w-20 rounded-full object-cover object-top ring-2 ring-gold-400" />
-                <Signature size="sm" />
-              </div>
-            )}
+            <div className="mt-8 flex items-center gap-4 lg:hidden">
+              <img src={agentPhoto} alt={agentName} className="h-20 w-20 rounded-full bg-navy-800 object-cover object-top ring-2 ring-gold-400" />
+              <Signature size="sm" />
+            </div>
           </div>
 
           {/* Escritorio: Paty recortada a la derecha, fundida con la escena */}
-          <div className="pointer-events-none absolute bottom-0 right-0 hidden h-full w-[42%] lg:block">
-            {settings?.agent_photo_url ? (
-              <img
-                src={settings.agent_photo_url}
-                alt={settings.agent_name}
-                className="absolute bottom-0 right-0 h-[96%] w-full object-contain object-right-bottom drop-shadow-[0_20px_40px_rgba(5,13,26,.55)]"
-                style={AGENT_MASK}
-              />
-            ) : (
-              <div className="absolute right-6 top-16 flex flex-col items-center gap-3 rounded-[2rem] border border-gold-500/30 bg-navy-900/50 px-10 py-12 backdrop-blur">
-                <LogoSymbol className="h-28 w-28" />
-              </div>
-            )}
+          <div className="pointer-events-none absolute bottom-0 right-0 hidden h-full w-[38%] lg:block">
+            <img
+              src={agentPhoto}
+              alt={agentName}
+              className="absolute bottom-0 right-0 h-[96%] w-full object-contain object-right-bottom drop-shadow-[0_20px_40px_rgba(5,13,26,.55)]"
+              style={AGENT_MASK}
+            />
             <div className="absolute bottom-40 right-2"><Signature /></div>
           </div>
         </div>
