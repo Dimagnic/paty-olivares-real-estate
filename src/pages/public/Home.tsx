@@ -26,6 +26,35 @@ const PILLARS = [
 
 const CAT_ICONS = { casa: HomeIcon, departamento: Building2, terreno: LandPlot, local: Store, oficina: Briefcase } as const;
 
+// Funde los bordes inferior e izquierdo del retrato con la escena (sirve para PNG sin fondo o fotos rectangulares).
+const AGENT_MASK: React.CSSProperties = {
+  WebkitMaskImage: 'linear-gradient(to top, transparent 0%, #000 22%), linear-gradient(to right, transparent 0%, #000 22%)',
+  WebkitMaskComposite: 'source-in',
+  maskImage: 'linear-gradient(to top, transparent 0%, #000 22%), linear-gradient(to right, transparent 0%, #000 22%)',
+  maskComposite: 'intersect',
+};
+
+/** Firma caligráfica dorada "Paty Olivares · Real Estate". */
+function Signature({ size = 'lg' }: { size?: 'sm' | 'lg' }) {
+  const lg = size === 'lg';
+  return (
+    <div className="relative -rotate-6 text-right">
+      <span className={`block font-script leading-none text-ivory drop-shadow-[0_2px_10px_rgba(5,13,26,.8)] ${lg ? 'text-6xl' : 'text-4xl'}`}>Paty Olivares</span>
+      <span className={`mr-2 block font-sans uppercase tracking-[0.35em] text-gold-300 ${lg ? 'text-sm' : 'text-[0.6rem]'}`}>Real Estate</span>
+      <svg viewBox="0 0 220 24" className={`ml-auto mt-1 ${lg ? 'w-52' : 'w-32'}`} aria-hidden="true">
+        <defs>
+          <linearGradient id="swoosh" x1="0" x2="1">
+            <stop offset="0" stopColor="#ead7a9" stopOpacity="0" />
+            <stop offset=".35" stopColor="#d2aa5a" />
+            <stop offset="1" stopColor="#a97a39" />
+          </linearGradient>
+        </defs>
+        <path d="M2 20 C 70 6, 150 2, 218 6 C 150 8, 80 14, 2 20 Z" fill="url(#swoosh)" />
+      </svg>
+    </div>
+  );
+}
+
 export default function Home() {
   const { settings } = useSettings();
   const [featured, setFeatured] = useState<Property[]>([]);
@@ -67,45 +96,59 @@ export default function Home() {
 
       {/* HERO */}
       <section className="relative isolate overflow-hidden bg-navy-950 text-ivory">
-        <img src={heroImage} alt="" aria-hidden="true" className={`absolute inset-0 -z-10 h-full w-full animate-slowZoom object-cover ${settings?.hero_image_url ? '' : 'object-[80%_70%] opacity-50'}`} fetchPriority="high" />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy-950 via-navy-950/80 to-navy-950/20" />
-        <div className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-t from-navy-950 to-transparent" />
+        <img
+          src={heroImage}
+          alt=""
+          aria-hidden="true"
+          className={`absolute inset-0 -z-20 h-full w-full animate-slowZoom object-cover ${settings?.hero_image_url ? 'object-center' : 'object-[80%_70%] opacity-50'}`}
+          fetchPriority="high"
+        />
+        {/* Velo azul: sólido a la izquierda para el texto, transparente al centro para lucir la casa */}
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy-950 via-navy-950/75 to-navy-950/0 lg:via-navy-950/55" />
+        <div className="absolute inset-x-0 top-0 -z-10 h-24 bg-gradient-to-b from-navy-950/70 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 -z-10 h-56 bg-gradient-to-t from-navy-950 via-navy-950/60 to-transparent" />
 
-        <div className="mx-auto grid max-w-7xl items-end gap-10 px-6 pb-36 pt-14 md:pt-20 lg:grid-cols-[1.15fr_.85fr] lg:pb-44">
-          <div className="animate-fadeUp">
-            <p className="mb-5 text-xs font-bold uppercase tracking-[0.4em] text-gold-400">Puebla · México</p>
-            <h1 className="font-display text-5xl font-semibold leading-[1.02] md:text-7xl">
+        <div className="relative mx-auto max-w-7xl px-6 pb-36 pt-12 md:pt-16 lg:min-h-[640px] lg:pb-44">
+          <div className="relative z-10 animate-fadeUp lg:max-w-[52%]">
+            <h1 className="font-display text-5xl font-bold leading-[0.98] drop-shadow-[0_4px_24px_rgba(5,13,26,.6)] md:text-7xl">
               {first}
               {rest.length > 0 && ','}
               {rest.length > 0 && <span className="block bg-gradient-to-r from-gold-200 via-gold-400 to-gold-500 bg-clip-text text-transparent">{rest.join(',').trim()}</span>}
             </h1>
-            <p className="mt-6 max-w-xl text-lg text-ivory/85 md:text-xl">{settings?.hero_subtitle}</p>
+            <p className="mt-6 max-w-xl text-lg text-ivory/90 drop-shadow md:text-xl">{settings?.hero_subtitle}</p>
             <div className="mt-8 flex flex-wrap gap-4">
               <Link to="/propiedades" className={buttonClass('gold', 'px-7 py-4 text-base')}>
                 <HomeIcon className="h-5 w-5" /> Explorar propiedades <ArrowRight className="h-4 w-4" />
               </Link>
-              <a href="#asesoria" className={buttonClass('outlineLight', 'px-7 py-4 text-base')}>
+              <a href="#asesoria" className={buttonClass('outlineLight', 'bg-navy-950/40 px-7 py-4 text-base backdrop-blur')}>
                 <UserRound className="h-5 w-5" /> Solicitar asesoría
               </a>
             </div>
-          </div>
 
-          <div className="relative hidden justify-self-end lg:block">
-            {settings?.agent_photo_url ? (
-              <figure className="relative">
-                <img src={settings.agent_photo_url} alt={settings.agent_name} className="h-[460px] w-[360px] rounded-[2rem] object-cover shadow-luxe ring-1 ring-gold-400/40" />
-                <figcaption className="absolute -bottom-6 -left-10 rounded-2xl bg-navy-950/90 px-6 py-4 shadow-luxe ring-1 ring-gold-500/30 backdrop-blur">
-                  <span className="block font-script text-4xl text-ivory">Paty Olivares</span>
-                  <span className="text-[0.65rem] uppercase tracking-[0.35em] text-gold-400">Real Estate</span>
-                </figcaption>
-              </figure>
-            ) : (
-              <div className="flex h-[420px] w-[340px] flex-col items-center justify-center gap-5 rounded-[2rem] border border-gold-500/30 bg-navy-900/60 p-8 text-center backdrop-blur">
-                <LogoSymbol className="h-32 w-32" />
-                <span className="font-script text-5xl text-ivory">Paty Olivares</span>
-                <span className="text-xs uppercase tracking-[0.35em] text-gold-400">Real Estate</span>
+            {/* Móvil: retrato circular + firma */}
+            {settings?.agent_photo_url && (
+              <div className="mt-8 flex items-center gap-4 lg:hidden">
+                <img src={settings.agent_photo_url} alt={settings.agent_name} className="h-20 w-20 rounded-full object-cover object-top ring-2 ring-gold-400" />
+                <Signature size="sm" />
               </div>
             )}
+          </div>
+
+          {/* Escritorio: Paty recortada a la derecha, fundida con la escena */}
+          <div className="pointer-events-none absolute bottom-0 right-0 hidden h-full w-[42%] lg:block">
+            {settings?.agent_photo_url ? (
+              <img
+                src={settings.agent_photo_url}
+                alt={settings.agent_name}
+                className="absolute bottom-0 right-0 h-[96%] w-full object-contain object-right-bottom drop-shadow-[0_20px_40px_rgba(5,13,26,.55)]"
+                style={AGENT_MASK}
+              />
+            ) : (
+              <div className="absolute right-6 top-16 flex flex-col items-center gap-3 rounded-[2rem] border border-gold-500/30 bg-navy-900/50 px-10 py-12 backdrop-blur">
+                <LogoSymbol className="h-28 w-28" />
+              </div>
+            )}
+            <div className="absolute bottom-40 right-2"><Signature /></div>
           </div>
         </div>
       </section>

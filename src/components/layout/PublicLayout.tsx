@@ -161,7 +161,25 @@ function Footer() {
   return (
     <footer className="bg-navy-950 text-ivory/80">
       <div className="h-px bg-gradient-to-r from-transparent via-gold-400 to-transparent" />
-      <div className="mx-auto grid max-w-7xl gap-10 px-6 py-14 md:grid-cols-2 lg:grid-cols-4">
+      {/* Franja de contacto */}
+      <div className="border-b border-white/10">
+        <div className="mx-auto flex max-w-7xl flex-col items-start gap-5 px-6 py-7 text-ivory lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:gap-10">
+            <span className="flex items-center gap-3"><MapPin className="h-6 w-6 text-gold-400" /> {settings?.public_address || 'Puebla, México'}</span>
+            {settings?.phone && (
+              <a href={`tel:+${onlyDigits(settings.phone)}`} className="flex items-center gap-3 hover:text-gold-300"><Phone className="h-6 w-6 text-gold-400" /> {settings.phone}</a>
+            )}
+            {settings?.email && (
+              <a href={`mailto:${settings.email}`} className="flex items-center gap-3 break-all hover:text-gold-300"><Mail className="h-6 w-6 shrink-0 text-gold-400" /> {settings.email}</a>
+            )}
+          </div>
+          <div className="flex items-center gap-4 rounded-full bg-gradient-to-r from-gold-300 via-gold-400 to-gold-500 px-6 py-3 font-semibold text-navy-950 [&_a:hover]:text-navy-600">
+            Sígueme en redes
+            <SocialLinks className="h-5 w-5" />
+          </div>
+        </div>
+      </div>
+      <div className="mx-auto grid max-w-7xl gap-10 px-6 py-14 md:grid-cols-3">
         <div className="space-y-4">
           <Logo compact />
           <p className="font-display text-lg italic text-gold-200">{settings?.slogan || 'Tu nueva propiedad, nuestro mayor compromiso'}</p>
@@ -184,33 +202,13 @@ function Footer() {
             <li><Link to="/sobre-paty" className="hover:text-gold-300">Sobre Paty</Link></li>
           </ul>
         </div>
-        <div>
-          <h3 className="mb-4 text-xs font-bold uppercase tracking-[0.3em] text-gold-400">Contacto</h3>
-          <ul className="space-y-3 text-sm">
-            <li className="flex gap-2"><MapPin className="h-4 w-4 shrink-0 text-gold-400" /> {settings?.public_address || 'Puebla, México'}</li>
-            {settings?.phone && <li><a href={`tel:+${onlyDigits(settings.phone)}`} className="flex gap-2 hover:text-gold-300"><Phone className="h-4 w-4 text-gold-400" /> {settings.phone}</a></li>}
-            {settings?.email && <li><a href={`mailto:${settings.email}`} className="flex gap-2 break-all hover:text-gold-300"><Mail className="h-4 w-4 shrink-0 text-gold-400" /> {settings.email}</a></li>}
-            {settings?.office_hours && <li className="text-ivory/60">{settings.office_hours}</li>}
-          </ul>
-        </div>
       </div>
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-6 py-5 text-xs text-ivory/50 md:flex-row">
           <p>© {year} {settings?.brand_name || 'Paty Olivares Real Estate'}. Todos los derechos reservados.</p>
-          <a
-            href="https://cero-new-generation-e19z.vercel.app/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[0.7rem] text-ivory/60 transition hover:border-white/30"
-          >
-            Diseñado por
-            <span className="inline-flex items-center font-bold text-white">
-              Cer<span className="ml-[1px] inline-block h-2.5 w-2.5 rounded-full bg-red-600" />+
-            </span>
-          </a>
+          <CeroBadge />
           <div className="flex gap-5">
             <Link to="/aviso-de-privacidad" className="hover:text-gold-300">Aviso de privacidad</Link>
-            
           </div>
         </div>
       </div>
@@ -229,16 +227,41 @@ function WhatsAppFloat() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Contactar por WhatsApp"
-      className="fixed bottom-5 right-5 z-40 flex items-center gap-2 rounded-full bg-[#25D366] p-4 text-white shadow-luxe transition hover:scale-105"
+      className="group fixed bottom-5 right-5 z-40 flex flex-col items-center gap-1"
     >
-      <WhatsAppIcon className="h-7 w-7" />
+      <span className="flex rounded-full bg-[#25D366] p-4 text-white shadow-luxe transition group-hover:scale-105">
+        <WhatsAppIcon className="h-7 w-7" />
+      </span>
+      <span className="rounded-full bg-white px-3 py-1 text-xs font-semibold text-navy-900 shadow-card">¡Contáctame!</span>
+    </a>
+  );
+}
+
+/** Cápsula de crédito del desarrollador (Cero+), con los colores originales del logo. */
+function CeroBadge() {
+  return (
+    <a
+      href="https://cero-new-generation-e19z.vercel.app/"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Diseñado por Cero+"
+      className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.06] py-1.5 pl-4 pr-3 text-[0.7rem] text-ivory/60 transition hover:border-red-500/60 hover:bg-white/10"
+    >
+      Diseñado por
+      <svg viewBox="0 0 102 40" className="h-6 w-auto" aria-hidden="true">
+        <text x="0" y="31" fontFamily="Manrope, 'Helvetica Neue', Arial, sans-serif" fontSize="34" fontWeight="700" letterSpacing="-1.5" fill="#ffffff">Cer</text>
+        <circle cx="84" cy="19" r="13" fill="none" stroke="#e30613" strokeWidth="5.5" />
+        <rect x="81.7" y="12" width="4.6" height="14" rx="0.5" fill="#9ca3af" />
+        <rect x="77" y="16.7" width="14" height="4.6" rx="0.5" fill="#9ca3af" />
+        <path d="M68 35 L74.5 26.5 L72 25.5 L77.5 22.5 L76.5 28.5 L74.6 27.2 L70.4 36.4 Z" fill="#ffffff" stroke="#050d1a" strokeWidth="1.4" paintOrder="stroke" />
+      </svg>
     </a>
   );
 }
 
 function AdminFloat() {
   const { pathname } = useLocation();
-  const raised = pathname.startsWith('/propiedad/');
+  const raised = pathname.startsWith('/propiedad/'); // en móvil la ficha tiene una barra fija abajo
   return (
     <Link
       to="/admin"
@@ -263,7 +286,8 @@ export default function PublicLayout() {
         <Outlet />
       </main>
       <Footer />
-      <WhatsAppFloat /><AdminFloat />
+      <WhatsAppFloat />
+      <AdminFloat />
     </div>
   );
 }

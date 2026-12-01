@@ -1,11 +1,14 @@
 import { Link } from 'react-router-dom';
-import { Bath, BedDouble, Car, MapPin, Ruler } from 'lucide-react';
+import { Bath, BedDouble, Car, Heart, MapPin, Ruler } from 'lucide-react';
+import { useFavorites } from '@/hooks/useFavorites';
 import type { Property } from '@/lib/types';
 import { coverOf, formatNumber, formatPrice, propertyUrl } from '@/lib/format';
 import { CATEGORIES, PROPERTY_STATUSES, labelOf } from '@/lib/constants';
 
 export function PropertyCard({ p }: { p: Property }) {
   const unavailable = p.status !== 'disponible';
+  const { isFavorite, toggle } = useFavorites();
+  const fav = isFavorite(p.id);
   return (
     <Link
       to={propertyUrl(p.slug)}
@@ -25,6 +28,20 @@ export function PropertyCard({ p }: { p: Property }) {
           {unavailable && <span className="rounded-md bg-gold-400 px-3 py-1 text-xs font-bold uppercase text-navy-950">{labelOf(PROPERTY_STATUSES, p.status)}</span>}
           {p.is_demo && <span className="rounded-md bg-white/90 px-3 py-1 text-[0.65rem] font-bold uppercase tracking-wider text-red-700">Demostración</span>}
         </div>
+        <button
+          type="button"
+          onClick={(e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            toggle(p.id);
+          }}
+          aria-pressed={fav}
+          aria-label={fav ? 'Quitar de favoritos' : 'Guardar en favoritos'}
+          title={fav ? 'Quitar de favoritos' : 'Guardar en favoritos'}
+          className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-navy-950/70 text-ivory ring-1 ring-white/30 backdrop-blur transition hover:scale-110"
+        >
+          <Heart className={`h-4 w-4 ${fav ? 'fill-red-500 text-red-500' : ''}`} />
+        </button>
         <p className="absolute bottom-3 left-4 rounded-md bg-navy-950/70 px-3 py-1 font-display text-xl font-semibold text-ivory backdrop-blur-sm">
           {formatPrice(p)}
         </p>

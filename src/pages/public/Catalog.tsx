@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { ChevronLeft, ChevronRight, SearchX } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Heart, SearchX } from 'lucide-react';
+import { useFavorites } from '@/hooks/useFavorites';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { PropertyCard, PropertyCardSkeleton } from '@/components/property/PropertyCard';
 import { SearchBar, type SearchValues } from '@/components/property/SearchBar';
@@ -34,6 +35,9 @@ export default function Catalog() {
   const q = params.get('q') ?? '';
   const sort = (params.get('sort') as PropertyFilters['sort']) || 'recientes';
   const page = Math.max(1, Number(params.get('page') || 1));
+  const onlyFavs = params.get('favoritos') === '1';
+  const { ids: favIds } = useFavorites();
+  const favKey = onlyFavs ? favIds.join(',') : '';
 
   const [items, setItems] = useState<Property[]>([]);
   const [total, setTotal] = useState(0);
@@ -59,6 +63,7 @@ export default function Catalog() {
       sort,
       page,
       pageSize: PAGE_SIZE,
+      ids: onlyFavs ? favKey.split(',').filter(Boolean) : null,
     })
       .then((r) => {
         if (cancelled) return;
@@ -70,7 +75,7 @@ export default function Catalog() {
     return () => {
       cancelled = true;
     };
-  }, [values, q, sort, page]);
+  }, [values, q, sort, page, onlyFavs, favKey]);
 
   const update = (patch: Record<string, string>) => {
     const next = new URLSearchParams(params);
@@ -116,7 +121,15 @@ export default function Catalog() {
           >
             <Input value={qInput} onChange={(e) => setQInput(e.target.value)} placeholder="Buscar por palabra clave o código (PO-0001)" aria-label="Buscar por palabra clave" />
           </form>
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              onClick={() => update({ favoritos: onlyFavs ? '' : '1' })}
+              aria-pressed={onlyFavs}
+              className={`flex items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-semibold transition ${onlyFavs ? 'border-red-200 bg-red-50 text-red-700' : 'border-navy-100 bg-white text-navy-700 hover:border-gold-400'}`}
+            >
+              <Heart className={`h-4 w-4 ${onlyFavs ? 'fill-red-500 text-red-500' : ''}`} /> Favoritos ({favIds.length})
+            </button>
             <span className="whitespace-nowrap text-sm text-navy-500">{loading ? 'Buscando…' : `${total} resultado${total === 1 ? '' : 's'}`}</span>
             <Select value={sort} onChange={(e) => update({ sort: e.target.value === 'recientes' ? '' : e.target.value })} aria-label="Ordenar" className="w-52 py-2.5">
               <option value="recientes">Más recientes</option>
@@ -135,7 +148,7 @@ export default function Catalog() {
         ) : items.length === 0 ? (
           <div className="flex flex-col items-center gap-4 rounded-3xl bg-white py-20 text-center shadow-card">
             <SearchX className="h-12 w-12 text-gold-500" />
-            <p className="font-display text-2xl font-semibold">No encontramos propiedades con esos filtros</p>
+            <p className="font-display text-2xl font-semibold">{onlyFavs ? 'Aún no guardas propiedades favoritas' : 'No encontramos propiedades con esos filtros'}</p>
             <p className="max-w-md text-navy-500">Prueba ampliar el rango de precio o la zona. También puedo buscar por ti: solicita una asesoría.</p>
             <div className="flex gap-3">
               <button onClick={() => navigate('/propiedades')} className="rounded-full border border-navy-200 px-5 py-2.5 text-sm font-semibold">Limpiar filtros</button>

@@ -12,6 +12,7 @@ export interface PropertyFilters {
   maxPrice?: number | null;
   bedrooms?: number | null;
   sort?: 'recientes' | 'precio_asc' | 'precio_desc';
+  ids?: string[] | null;
   page?: number;
   pageSize?: number;
 }
@@ -26,6 +27,7 @@ export async function fetchPublicProperties(f: PropertyFilters) {
     .eq('is_published', true)
     .neq('status', 'archivada');
 
+  if (f.ids) query = query.in('id', f.ids.length ? f.ids : ['00000000-0000-0000-0000-000000000000']);
   if (f.category) query = query.eq('category', f.category);
   if (f.operation) query = query.eq('operation', f.operation);
   if (f.zone) query = query.ilike('zone', `%${f.zone}%`);
