@@ -69,7 +69,7 @@ function Header() {
   const { pathname } = useLocation();
   const wa = whatsappNumber(settings);
 
-  useEffect(() => setMobile(false), [pathname]);
+  useEffect(() => { setMobile(false); }, [pathname]);
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
     onScroll();
@@ -238,7 +238,7 @@ function WhatsAppFloat() {
 
 export default function PublicLayout() {
   const { pathname } = useLocation();
-  useEffect(() => window.scrollTo({ top: 0 }), [pathname]);
+  useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
   return (
     <div className="flex min-h-screen flex-col">
       <a href="#contenido" className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-gold-300 focus:p-3">Saltar al contenido</a>

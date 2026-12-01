@@ -23,7 +23,7 @@ export default function AdminLayout() {
   const [pending, setPending] = useState(0);
   const { pathname } = useLocation();
 
-  useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => { setOpen(false); }, [pathname]);
   useEffect(() => {
     if (!isAdmin) return;
     supabase

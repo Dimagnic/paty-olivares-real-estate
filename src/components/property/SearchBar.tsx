@@ -39,7 +39,7 @@ export function SearchBar({ initial = emptySearch, onSearch }: { initial?: Searc
   const [zones, setZones] = useState<string[]>([]);
   const navigate = useNavigate();
 
-  useEffect(() => setV(initial), [initial]);
+  useEffect(() => { setV(initial); }, [initial]);
   useEffect(() => {
     if (isSupabaseConfigured) fetchPublicZones().then(setZones).catch(() => setZones([]));
   }, []);

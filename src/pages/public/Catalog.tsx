@@ -41,7 +41,7 @@ export default function Catalog() {
   const [error, setError] = useState('');
   const [qInput, setQInput] = useState(q);
 
-  useEffect(() => setQInput(q), [q]);
+  useEffect(() => { setQInput(q); }, [q]);
 
   useEffect(() => {
     if (!isSupabaseConfigured) return setLoading(false);
