@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+    
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9cc3e3"/><stop offset="1" stop-color="#eaf1f7"/></linearGradient>
+    <linearGradient id="glow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2cf"/><stop offset="1" stop-color="#f1c172"/></linearGradient>
+    <linearGradient id="pool" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f86b5"/><stop offset="1" stop-color="#173a63"/></linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#sky)"/>
+    <rect x="160" y="260" width="880" height="420" fill="#e9e3d8"/>
+    <rect x="160" y="260" width="880" height="70" fill="#081427"/>
+    <rect x="200" y="360" width="800" height="320" fill="#33475c"/>
+    <rect x="220" y="380" width="180" height="280" fill="#bcd3e6" opacity="0.75"/><rect x="415" y="380" width="180" height="280" fill="#bcd3e6" opacity="0.83"/><rect x="610" y="380" width="180" height="280" fill="#bcd3e6" opacity="0.91"/><rect x="805" y="380" width="180" height="280" fill="#bcd3e6" opacity="0.75"/>
+    <rect x="0" y="680" width="1200" height="120" fill="#bdb7ab"/>
+  <g transform="translate(870 24)">
+    <rect width="306" height="40" rx="20" fill="#081427" opacity=".82"/>
+    <text x="153" y="26" text-anchor="middle" font-family="Montserrat, Arial, sans-serif" font-size="15" letter-spacing="2.5" fill="#ead7a9">IMAGEN DE DEMOSTRACIÓN</text>
+  </g></svg>

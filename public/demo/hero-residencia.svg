@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+    
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1a33"/><stop offset="1" stop-color="#3a4f78"/></linearGradient>
+    <linearGradient id="glow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2cf"/><stop offset="1" stop-color="#f1c172"/></linearGradient>
+    <linearGradient id="pool" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f86b5"/><stop offset="1" stop-color="#173a63"/></linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#sky)"/>
+    
+    
+  <g transform="translate(120 640) scale(1.2)" fill="#1d3b2a">
+    <path d="M0 0 C 6 -90 2 -160 10 -230" stroke="#3a2f22" stroke-width="9" fill="none"/>
+    <path d="M10 -230 c -60 -10 -100 20 -120 50 c 40 -30 80 -35 120 -50z"/>
+    <path d="M10 -230 c 60 -15 100 10 125 40 c -45 -25 -85 -30 -125 -40z"/>
+    <path d="M10 -230 c -30 -40 -80 -55 -110 -50 c 45 5 80 25 110 50z"/>
+    <path d="M10 -230 c 30 -45 75 -60 110 -55 c -45 8 -80 30 -110 55z"/>
+    <path d="M10 -230 c 0 -50 -20 -80 -40 -95 c 15 30 25 60 40 95z"/>
+  </g>
+  <g transform="translate(1080 640) scale(1.1)" fill="#1d3b2a">
+    <path d="M0 0 C 6 -90 2 -160 10 -230" stroke="#3a2f22" stroke-width="9" fill="none"/>
+    <path d="M10 -230 c -60 -10 -100 20 -120 50 c 40 -30 80 -35 120 -50z"/>
+    <path d="M10 -230 c 60 -15 100 10 125 40 c -45 -25 -85 -30 -125 -40z"/>
+    <path d="M10 -230 c -30 -40 -80 -55 -110 -50 c 45 5 80 25 110 50z"/>
+    <path d="M10 -230 c 30 -45 75 -60 110 -55 c -45 8 -80 30 -110 55z"/>
+    <path d="M10 -230 c 0 -50 -20 -80 -40 -95 c 15 30 25 60 40 95z"/>
+  </g>
+  <g transform="translate(1000 650) scale(0.8)" fill="#1d3b2a">
+    <path d="M0 0 C 6 -90 2 -160 10 -230" stroke="#3a2f22" stroke-width="9" fill="none"/>
+    <path d="M10 -230 c -60 -10 -100 20 -120 50 c 40 -30 80 -35 120 -50z"/>
+    <path d="M10 -230 c 60 -15 100 10 125 40 c -45 -25 -85 -30 -125 -40z"/>
+    <path d="M10 -230 c -30 -40 -80 -55 -110 -50 c 45 5 80 25 110 50z"/>
+    <path d="M10 -230 c 30 -45 75 -60 110 -55 c -45 8 -80 30 -110 55z"/>
+    <path d="M10 -230 c 0 -50 -20 -80 -40 -95 c 15 30 25 60 40 95z"/>
+  </g>
+    <rect x="250" y="250" width="700" height="18" fill="#e9e4da"/>
+    <rect x="280" y="268" width="640" height="150" fill="#2b2f36"/>
+    <rect x="300" y="285" width="68" height="115" fill="url(#glow)" opacity="0.75"/><rect x="377" y="285" width="68" height="115" fill="url(#glow)" opacity="0.83"/><rect x="454" y="285" width="68" height="115" fill="url(#glow)" opacity="0.91"/><rect x="531" y="285" width="68" height="115" fill="url(#glow)" opacity="0.75"/><rect x="608" y="285" width="68" height="115" fill="url(#glow)" opacity="0.83"/><rect x="685" y="285" width="68" height="115" fill="url(#glow)" opacity="0.91"/><rect x="762" y="285" width="68" height="115" fill="url(#glow)" opacity="0.75"/><rect x="839" y="285" width="68" height="115" fill="url(#glow)" opacity="0.83"/>
+    <rect x="200" y="418" width="820" height="18" fill="#f2eee6"/>
+    <rect x="230" y="436" width="760" height="170" fill="#1f2329"/>
+    <rect x="250" y="452" width="72" height="140" fill="url(#glow)" opacity="0.75"/><rect x="331" y="452" width="72" height="140" fill="url(#glow)" opacity="0.83"/><rect x="412" y="452" width="72" height="140" fill="url(#glow)" opacity="0.91"/><rect x="493" y="452" width="72" height="140" fill="url(#glow)" opacity="0.75"/><rect x="574" y="452" width="72" height="140" fill="url(#glow)" opacity="0.83"/><rect x="655" y="452" width="72" height="140" fill="url(#glow)" opacity="0.91"/><rect x="736" y="452" width="72" height="140" fill="url(#glow)" opacity="0.75"/><rect x="817" y="452" width="72" height="140" fill="url(#glow)" opacity="0.83"/><rect x="898" y="452" width="72" height="140" fill="url(#glow)" opacity="0.91"/>
+    <rect x="160" y="606" width="900" height="16" fill="#f2eee6"/>
+    <rect x="200" y="640" width="820" height="90" fill="url(#pool)"/>
+    <rect x="200" y="640" width="820" height="90" fill="url(#glow)" opacity=".15"/>
+    <rect x="0" y="730" width="1200" height="70" fill="#0d1d17"/></svg>

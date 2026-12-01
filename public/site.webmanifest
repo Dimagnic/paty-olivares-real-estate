@@ -1,0 +1,14 @@
+{
+  "name": "Paty Olivares Real Estate",
+  "short_name": "Paty Olivares",
+  "description": "Tu nueva propiedad, nuestro mayor compromiso",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#081427",
+  "theme_color": "#081427",
+  "lang": "es-MX",
+  "icons": [
+    { "src": "/brand/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/brand/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

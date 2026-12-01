@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+    
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9cc5e6"/><stop offset="1" stop-color="#e9f2f8"/></linearGradient>
+    <linearGradient id="glow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2cf"/><stop offset="1" stop-color="#f1c172"/></linearGradient>
+    <linearGradient id="pool" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f86b5"/><stop offset="1" stop-color="#173a63"/></linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#sky)"/>
+    
+  <g transform="translate(90 690) scale(0.9)" fill="#1d3b2a">
+    <path d="M0 0 C 6 -90 2 -160 10 -230" stroke="#3a2f22" stroke-width="9" fill="none"/>
+    <path d="M10 -230 c -60 -10 -100 20 -120 50 c 40 -30 80 -35 120 -50z"/>
+    <path d="M10 -230 c 60 -15 100 10 125 40 c -45 -25 -85 -30 -125 -40z"/>
+    <path d="M10 -230 c -30 -40 -80 -55 -110 -50 c 45 5 80 25 110 50z"/>
+    <path d="M10 -230 c 30 -45 75 -60 110 -55 c -45 8 -80 30 -110 55z"/>
+    <path d="M10 -230 c 0 -50 -20 -80 -40 -95 c 15 30 25 60 40 95z"/>
+  </g>
+    <rect x="260" y="230" width="460" height="16" fill="#f7f5f0"/>
+    <rect x="280" y="246" width="420" height="190" fill="#e7e2d8"/>
+    <rect x="310" y="270" width="110" height="140" fill="#2f3e4f" opacity="0.75"/><rect x="438" y="270" width="110" height="140" fill="#2f3e4f" opacity="0.83"/><rect x="566" y="270" width="110" height="140" fill="#2f3e4f" opacity="0.91"/>
+    <rect x="200" y="436" width="760" height="16" fill="#f7f5f0"/>
+    <rect x="220" y="452" width="720" height="230" fill="#ece7dd"/>
+    <rect x="700" y="470" width="220" height="212" fill="#4a3a2c"/>
+    <rect x="250" y="480" width="120" height="190" fill="#2f3e4f" opacity="0.75"/><rect x="388" y="480" width="120" height="190" fill="#2f3e4f" opacity="0.83"/><rect x="526" y="480" width="120" height="190" fill="#2f3e4f" opacity="0.91"/>
+    <rect x="0" y="682" width="1200" height="118" fill="#7ea35d"/>
+    <rect x="380" y="682" width="260" height="118" fill="#d9d3c6"/>
+  <g transform="translate(870 24)">
+    <rect width="306" height="40" rx="20" fill="#081427" opacity=".82"/>
+    <text x="153" y="26" text-anchor="middle" font-family="Montserrat, Arial, sans-serif" font-size="15" letter-spacing="2.5" fill="#ead7a9">IMAGEN DE DEMOSTRACIÓN</text>
+  </g></svg>
