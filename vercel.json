@@ -1,5 +1,5 @@
 {
-  "rewrites": [{ "source": "/((?!brand/|assets/|demo/|sitemap.xml|robots.txt|site.webmanifest).*)", "destination": "/index.html" }],
+  "rewrites": [{ "source": "/((?!brand/|assets/|demo/|sitemap.xml|robots.txt|site.webmanifest|favicon.ico).*)", "destination": "/index.html" }],
   "headers": [
     {
       "source": "/assets/(.*)",
