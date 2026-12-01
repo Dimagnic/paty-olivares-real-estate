@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
-import { ChevronDown, Facebook, Instagram, Linkedin, Mail, MapPin, Menu, Phone, X, Youtube } from 'lucide-react';
+import { ChevronDown, Facebook, Instagram, Linkedin, Lock, Mail, MapPin, Menu, Phone, X, Youtube } from 'lucide-react';
 import { Logo } from '@/components/brand/Logo';
 import { TikTokIcon, WhatsAppIcon } from '@/components/ui/icons';
 import { useSettings } from '@/hooks/useSettings';
@@ -210,7 +210,7 @@ function Footer() {
           </a>
           <div className="flex gap-5">
             <Link to="/aviso-de-privacidad" className="hover:text-gold-300">Aviso de privacidad</Link>
-            <Link to="/admin" className="hover:text-gold-300">Acceso administrativo</Link>
+            
           </div>
         </div>
       </div>
@@ -236,6 +236,22 @@ function WhatsAppFloat() {
   );
 }
 
+function AdminFloat() {
+  const { pathname } = useLocation();
+  const raised = pathname.startsWith('/propiedad/');
+  return (
+    <Link
+      to="/admin"
+      aria-label="Panel administrativo"
+      title="Panel administrativo"
+      className={`fixed left-5 z-40 flex items-center gap-2 rounded-full border border-gold-400/40 bg-navy-950/90 px-4 py-3 text-sm font-semibold text-gold-300 shadow-luxe backdrop-blur transition hover:scale-105 hover:bg-navy-900 ${raised ? 'bottom-24 lg:bottom-5' : 'bottom-5'}`}
+    >
+      <Lock className="h-5 w-5" />
+      <span className="hidden sm:inline">Panel</span>
+    </Link>
+  );
+}
+
 export default function PublicLayout() {
   const { pathname } = useLocation();
   useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
@@ -247,7 +263,7 @@ export default function PublicLayout() {
         <Outlet />
       </main>
       <Footer />
-      <WhatsAppFloat />
+      <WhatsAppFloat /><AdminFloat />
     </div>
   );
 }
