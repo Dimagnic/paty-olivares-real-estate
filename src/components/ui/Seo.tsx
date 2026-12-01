@@ -11,7 +11,7 @@ interface SeoProps {
   jsonLd?: Record<string, unknown>;
 }
 
-const BRAND = 'Paty Olivares Real Estate';
+const BRAND = 'Olivares Inmuebles';
 const DEFAULT_DESC =
   'Compra, venta y renta de casas, departamentos, terrenos, locales y oficinas en Puebla, México. Asesoría inmobiliaria personalizada.';
 

@@ -104,7 +104,7 @@ function Header() {
 
       <header className={`sticky top-0 z-40 transition-all ${scrolled ? 'bg-navy-950/95 shadow-luxe backdrop-blur' : 'bg-navy-950'}`}>
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 md:px-6">
-          <Link to="/" aria-label="Inicio — Paty Olivares Real Estate" className="shrink-0">
+          <Link to="/" aria-label="Inicio — Olivares Inmuebles" className="shrink-0">
             <span className="hidden lg:block"><Logo showSlogan={!scrolled} slogan={settings?.slogan} /></span>
             <span className="lg:hidden"><Logo compact /></span>
           </Link>
@@ -205,7 +205,7 @@ function Footer() {
       </div>
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-6 py-5 text-xs text-ivory/50 md:flex-row">
-          <p>© {year} {settings?.brand_name || 'Paty Olivares Real Estate'}. Todos los derechos reservados.</p>
+          <p>© {year} {settings?.brand_name || 'Olivares Inmuebles'}. Todos los derechos reservados.</p>
           <CeroBadge />
           <div className="flex gap-5">
             <Link to="/aviso-de-privacidad" className="hover:text-gold-300">Aviso de privacidad</Link>

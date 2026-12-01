@@ -103,7 +103,7 @@ export default function Catalog() {
 
   return (
     <>
-      <Seo title={`${title} en Puebla`} description={`${title} en venta y renta en Puebla, México. Encuentra tu próxima propiedad con Paty Olivares Real Estate.`} />
+      <Seo title={`${title} en Puebla`} description={`${title} en venta y renta en Puebla, México. Encuentra tu próxima propiedad con Olivares Inmuebles.`} />
       <PageHeader eyebrow="Catálogo" title={`${title} en Puebla`} subtitle="Filtra por ubicación, operación, tipo, precio y habitaciones." crumbs={[{ to: pathCategory ? '/propiedades' : undefined, label: 'Propiedades' }, ...(pathCategory ? [{ label: pathCategory.plural }] : [])]} />
 
       <div className="relative z-10 mx-auto -mt-8 max-w-7xl px-4 md:px-6">

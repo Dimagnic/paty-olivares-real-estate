@@ -19,7 +19,7 @@ export function leadTemplates(l: Pick<Lead, 'full_name' | 'status'> & { properti
   const n = firstName(l.full_name);
   const prop = l.properties ? ` sobre la propiedad ${l.properties.code} (${l.properties.title})` : '';
   return [
-    { label: 'Primer contacto', text: `Hola ${n}, soy Paty Olivares de Paty Olivares Real Estate. Recibí tu solicitud${prop}. ¿En qué horario te puedo llamar para platicar?` },
+    { label: 'Primer contacto', text: `Hola ${n}, soy Paty Olivares de Olivares Inmuebles. Recibí tu solicitud${prop}. ¿En qué horario te puedo llamar para platicar?` },
     { label: 'Seguimiento', text: `Hola ${n}, ¿cómo estás? Te escribo para dar seguimiento${prop}. ¿Te gustaría agendar una visita esta semana?` },
     { label: 'Nuevas opciones', text: `Hola ${n}, tengo nuevas opciones que se ajustan a lo que buscas. ¿Te las comparto por aquí?` },
   ];
@@ -76,7 +76,7 @@ function LeadDrawer({ lead, onClose, onSaved, onDelete }: { lead: Lead; onClose:
               <a href={`tel:${lead.phone}`} onClick={markContacted} className="flex items-center gap-2 rounded-full border border-navy-100 px-4 py-2 text-sm"><Phone className="h-4 w-4" /> {lead.phone}</a>
             </>
           )}
-          {lead.email && <a href={`mailto:${lead.email}?subject=${encodeURIComponent('Paty Olivares Real Estate')}`} onClick={markContacted} className="flex items-center gap-2 rounded-full border border-navy-100 px-4 py-2 text-sm"><Mail className="h-4 w-4" /> {lead.email}</a>}
+          {lead.email && <a href={`mailto:${lead.email}?subject=${encodeURIComponent('Olivares Inmuebles')}`} onClick={markContacted} className="flex items-center gap-2 rounded-full border border-navy-100 px-4 py-2 text-sm"><Mail className="h-4 w-4" /> {lead.email}</a>}
         </div>
 
         {lead.phone && (

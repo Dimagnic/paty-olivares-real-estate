@@ -66,7 +66,7 @@ export function About() {
             <div className="whitespace-pre-line text-lg leading-relaxed text-navy-700">{settings.about_text}</div>
           ) : (
             <p className="text-lg leading-relaxed text-navy-700">
-              Paty Olivares Real Estate ofrece asesoría inmobiliaria en Puebla para la compra, venta y renta de casas, departamentos, terrenos, locales comerciales y oficinas, con atención personalizada de principio a fin.
+              Olivares Inmuebles ofrece asesoría inmobiliaria en Puebla para la compra, venta y renta de casas, departamentos, terrenos, locales comerciales y oficinas, con atención personalizada de principio a fin.
             </p>
           )}
           <ul className="grid gap-4 sm:grid-cols-2">
@@ -198,7 +198,7 @@ export function Contact() {
   const wa = whatsappNumber(settings);
   return (
     <>
-      <Seo title="Contacto" description="Contacta a Paty Olivares Real Estate en Puebla por WhatsApp, teléfono o correo." />
+      <Seo title="Contacto" description="Contacta a Olivares Inmuebles en Puebla por WhatsApp, teléfono o correo." />
       <PageHeader eyebrow="Contacto" title="Hablemos de tu próxima propiedad" subtitle="Escríbeme y te responderé a la brevedad." crumbs={[{ label: 'Contacto' }]} />
       <section className="mx-auto grid max-w-7xl gap-10 px-6 py-16 lg:grid-cols-[1fr_1.2fr]">
         <div className="space-y-6">
@@ -243,7 +243,7 @@ export function Privacy() {
       <PageHeader title="Aviso de privacidad" crumbs={[{ label: 'Aviso de privacidad' }]} />
       <article className="prose-lg mx-auto max-w-3xl space-y-6 px-6 py-16 text-navy-700 [&_h2]:mt-10 [&_h2]:font-display [&_h2]:text-3xl [&_h2]:font-semibold [&_h2]:text-navy-900">
         <p>
-          <strong>{responsible}</strong>, bajo la marca <strong>{settings?.brand_name || 'Paty Olivares Real Estate'}</strong>, con domicilio en {settings?.public_address || 'Puebla, México'}, es responsable del uso y protección de sus datos personales conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares.
+          <strong>{responsible}</strong>, bajo la marca <strong>{settings?.brand_name || 'Olivares Inmuebles'}</strong>, con domicilio en {settings?.public_address || 'Puebla, México'}, es responsable del uso y protección de sus datos personales conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares.
         </p>
         <h2>Datos que recabamos</h2>
         <p>Nombre, teléfono, correo electrónico y, en su caso, información sobre el inmueble de su interés o de su propiedad (tipo, zona, superficie y precio esperado), proporcionados a través de los formularios de este sitio o por WhatsApp.</p>

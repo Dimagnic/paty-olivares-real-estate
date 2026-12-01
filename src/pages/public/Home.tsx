@@ -47,7 +47,7 @@ function Signature({ size = 'lg' }: { size?: 'sm' | 'lg' }) {
   return (
     <div className="relative -rotate-6 text-right">
       <span className={`block font-script leading-none text-ivory drop-shadow-[0_2px_10px_rgba(5,13,26,.8)] ${lg ? 'text-6xl' : 'text-4xl'}`}>Paty Olivares</span>
-      <span className={`mr-2 block font-sans uppercase tracking-[0.35em] text-gold-300 ${lg ? 'text-sm' : 'text-[0.6rem]'}`}>Real Estate</span>
+      <span className={`mr-2 block font-sans uppercase tracking-[0.35em] text-gold-300 ${lg ? 'text-sm' : 'text-[0.6rem]'}`}>Asesora inmobiliaria</span>
       <svg viewBox="0 0 220 24" className={`ml-auto mt-1 ${lg ? 'w-52' : 'w-32'}`} aria-hidden="true">
         <defs>
           <linearGradient id="swoosh" x1="0" x2="1">
@@ -93,7 +93,7 @@ export default function Home() {
         jsonLd={{
           '@context': 'https://schema.org',
           '@type': 'RealEstateAgent',
-          name: settings?.brand_name || 'Paty Olivares Real Estate',
+          name: settings?.brand_name || 'Olivares Inmuebles',
           slogan: settings?.slogan,
           url: SITE_URL,
           logo: `${SITE_URL}/brand/icon-512.png`,

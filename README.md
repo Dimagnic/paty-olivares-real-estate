@@ -1,6 +1,6 @@
-# Paty Olivares Real Estate — Plataforma inmobiliaria
+# Olivares Inmuebles — Plataforma inmobiliaria
 
-Sitio público + panel administrativo para **Paty Olivares Real Estate** (Puebla, México).
+Sitio público + panel administrativo para **Olivares Inmuebles** (Puebla, México).
 React 18 · TypeScript · Tailwind CSS · Supabase (Postgres, Auth, Storage, RLS) · Vite.
 
 ---
@@ -37,7 +37,7 @@ npm run dev             # http://localhost:5173  ·  panel: http://localhost:517
 ## 3. Publicar en Vercel (PowerShell)
 
 ```powershell
-git init; git add .; git commit -m "Paty Olivares Real Estate"
+git init; git add .; git commit -m "Olivares Inmuebles"
 gh repo create Dimagnic/paty-olivares-real-estate --private --source . --push
 npx vercel link
 npx vercel env add VITE_SUPABASE_URL production

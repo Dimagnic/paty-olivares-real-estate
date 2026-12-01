@@ -280,7 +280,7 @@ create trigger inquiries_updated_at before update on public.inquiries
 -- ---------------------------------------------------------------------
 create table if not exists public.site_settings (
   id smallint primary key default 1 check (id = 1),
-  brand_name text not null default 'Paty Olivares Real Estate',
+  brand_name text not null default 'Olivares Inmuebles',
   slogan text not null default 'Tu nueva propiedad, nuestro mayor compromiso',
   agent_name text not null default 'Patricia Olivares',
   phone text,
